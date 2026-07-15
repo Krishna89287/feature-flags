@@ -1,0 +1,52 @@
+{
+  "name": "feature-flags",
+  "version": "0.1.0",
+  "description": "Feature flag service with percentage rollouts, attribute targeting, and an admin UI. Node, TypeScript, React, PostgreSQL.",
+  "license": "MIT",
+  "author": "Krishna Gove <krishnagove88@gmail.com>",
+  "main": "dist/index.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && node scripts/copy-migrations.js",
+    "build:ui": "vite build",
+    "start": "node dist/index.js",
+    "dev": "tsx watch src/index.ts",
+    "dev:ui": "vite",
+    "migrate": "tsx scripts/migrate.ts",
+    "seed": "tsx scripts/migrate.ts --seed",
+    "demo": "tsx scripts/demo.ts",
+    "test": "jest --runInBand",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src ui tests scripts --ext .ts,.tsx"
+  },
+  "dependencies": {
+    "@fastify/static": "^7.0.4",
+    "fastify": "^4.28.1",
+    "pg": "^8.12.0"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "^6.4.6",
+    "@testing-library/react": "^16.0.0",
+    "@testing-library/user-event": "^14.5.2",
+    "@types/jest": "^29.5.12",
+    "@types/node": "^20.14.10",
+    "@types/pg": "^8.11.6",
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "@typescript-eslint/eslint-plugin": "^7.16.0",
+    "@typescript-eslint/parser": "^7.16.0",
+    "@vitejs/plugin-react": "^4.3.1",
+    "eslint": "^8.57.0",
+    "jest": "^29.7.0",
+    "jest-environment-jsdom": "^29.7.0",
+    "playwright": "^1.61.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "ts-jest": "^29.2.2",
+    "tsx": "^4.16.2",
+    "typescript": "^5.5.3",
+    "vite": "^5.3.3"
+  }
+}
